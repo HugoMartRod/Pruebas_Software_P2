@@ -1,0 +1,4 @@
+TestNo,TestName,Runtime
+1,carrito.ConfiguracionJUnitMajorTest,7
+2,carrito.CarritoCompraManualMajorTest,11
+3,carrito.CarritoCompraCombinatorialMajorTest,94

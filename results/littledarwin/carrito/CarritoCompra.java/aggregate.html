@@ -1,0 +1,163 @@
+<!DOCTYPE html><head><title>LittleDarwin Aggregate Mutation Report</title> <style type='text/css'> body { font-family: "Carlito", "Calibri", "Helvetica Neue", sans-serif;}
+                    .code { font-family: monospace; font-size: medium; }
+                    .methodLine { background: white; }
+                    .outsideLine { background: lightgray; } 
+                    .tooltip { position: relative; display: inline-block; }
+                    .tooltip .tooltiptext { visibility: hidden; display: block;
+                        background-color: #006400; color: #ffffff; text-align: left;
+                        border-radius: 0.3em; padding: 0.5em 0.5em; position: absolute; top: 125%; z-index: 200;}
+                    .tooltip:hover .tooltiptext { visibility: visible; } .ArithmeticOperatorReplacementUnary { background: #DDA0DD; } .ArithmeticOperatorReplacementBinary { background: #FFB6C1; } .ConditionalOperatorReplacement { background: #87CEFA; } .AssignmentOperatorReplacementShortcut { background: #B0C4DE; } .GenericTraditionalMutationOperator { background: #FFFFF0; } .ConditionalOperatorDeletion { background: #FFD700; } .ArithmeticOperatorReplacementShortcut { background: #FF00FF; } .ShiftOperatorReplacement { background: #9ACD32; } .RelationalOperatorReplacement { background: #FFA07A; } .LogicalOperatorReplacement { background: #F0E68C; } </style></head><body><h1>LittleDarwin Aggregate Mutation Report</h1><p>Average Density: 0.13</p><div><pre class="code"><span class="outsideLine"><i>0001</i> package carrito;                                                                                   
+</span><span class="outsideLine"><i>0002</i>                                                                                                    
+</span><span class="outsideLine"><i>0003</i> import java.math.BigDecimal;                                                                       
+</span><span class="outsideLine"><i>0004</i> import java.util.Collections;                                                                      
+</span><span class="outsideLine"><i>0005</i> import java.util.LinkedHashMap;                                                                    
+</span><span class="outsideLine"><i>0006</i> import java.util.Map;                                                                              
+</span><span class="outsideLine"><i>0007</i> import java.util.Objects;                                                                          
+</span><span class="outsideLine"><i>0008</i>                                                                                                    
+</span><span class="outsideLine"><i>0009</i> /** Implementacion correcta de CarritoCompra. */                                                   
+</span><span class="outsideLine"><i>0010</i> public class CarritoCompra {                                                                       
+</span><span class="outsideLine"><i>0011</i>                                                                                                    
+</span><span class="outsideLine"><i>0012</i>     public static final class Producto {                                                           
+</span><span class="outsideLine"><i>0013</i>         private final String nombre;                                                               
+</span><span class="outsideLine"><i>0014</i>         private final BigDecimal precio;                                                           
+</span><span class="outsideLine"><i>0015</i>                                                                                                    
+</span><span class="methodLine"><i>0016</i>         public Producto(String nombre, BigDecimal precio) {                                        
+</span><span class="methodLine"><i>0017</i>             if (nombre <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 1190</span>==</span> null <span class="ConditionalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: && 
+Mutation Operator Type: ConditionalOperatorReplacement 
+Node ID: 1104</span>||</span> nombre.isBlank()) {                                              
+</span><span class="methodLine"><i>0018</i>                 throw new IllegalArgumentException("El nombre del producto no puede estar vacio.");
+</span><span class="methodLine"><i>0019</i>             }                                                                                      
+</span><span class="methodLine"><i>0020</i>             Objects.requireNonNull(precio, "El precio no puede ser null.");                        
+</span><span class="methodLine"><i>0021</i>             if (precio.compareTo(BigDecimal.ZERO) <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: > 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 1109</span><=</span> 0) {                                          
+</span><span class="methodLine"><i>0022</i>                 throw new IllegalArgumentException("El precio debe ser mayor que cero.");          
+</span><span class="methodLine"><i>0023</i>             }                                                                                      
+</span><span class="methodLine"><i>0024</i>             this.nombre = nombre;                                                                  
+</span><span class="methodLine"><i>0025</i>             this.precio = precio;                                                                  
+</span><span class="methodLine"><i>0026</i>         }                                                                                          
+</span><span class="outsideLine"><i>0027</i>                                                                                                    
+</span><span class="methodLine"><i>0028</i>         public Producto(String nombre, double precio) {                                            
+</span><span class="methodLine"><i>0029</i>             this(nombre, BigDecimal.valueOf(precio));                                              
+</span><span class="methodLine"><i>0030</i>         }                                                                                          
+</span><span class="outsideLine"><i>0031</i>                                                                                                    
+</span><span class="methodLine"><i>0032</i>         public String getNombre() {                                                                
+</span><span class="methodLine"><i>0033</i>             return nombre;                                                                         
+</span><span class="methodLine"><i>0034</i>         }                                                                                          
+</span><span class="outsideLine"><i>0035</i>                                                                                                    
+</span><span class="methodLine"><i>0036</i>         public BigDecimal getPrecio() {                                                            
+</span><span class="methodLine"><i>0037</i>             return precio;                                                                         
+</span><span class="methodLine"><i>0038</i>         }                                                                                          
+</span><span class="outsideLine"><i>0039</i>     }                                                                                              
+</span><span class="outsideLine"><i>0040</i>                                                                                                    
+</span><span class="outsideLine"><i>0041</i>     private static final class LineaCarrito {                                                      
+</span><span class="outsideLine"><i>0042</i>         private final Producto producto;                                                           
+</span><span class="outsideLine"><i>0043</i>         private int cantidad;                                                                      
+</span><span class="outsideLine"><i>0044</i>                                                                                                    
+</span><span class="methodLine"><i>0045</i>         private LineaCarrito(Producto producto, int cantidad) {                                    
+</span><span class="methodLine"><i>0046</i>             this.producto = producto;                                                              
+</span><span class="methodLine"><i>0047</i>             this.cantidad = cantidad;                                                              
+</span><span class="methodLine"><i>0048</i>         }                                                                                          
+</span><span class="outsideLine"><i>0049</i>     }                                                                                              
+</span><span class="outsideLine"><i>0050</i>                                                                                                    
+</span><span class="outsideLine"><i>0051</i>     private final Map<String, LineaCarrito> productos = new LinkedHashMap<>();                     
+</span><span class="outsideLine"><i>0052</i>     private BigDecimal valorTotal = BigDecimal.ZERO;                                               
+</span><span class="outsideLine"><i>0053</i>                                                                                                    
+</span><span class="methodLine"><i>0054</i>     public void anadirProducto(Producto producto, int cantidad) {                                  
+</span><span class="methodLine"><i>0055</i>         Objects.requireNonNull(producto, "El producto no puede ser null.");                        
+</span><span class="methodLine"><i>0056</i>         if (cantidad <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: > 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 607</span><=</span> 0) {                                                                       
+</span><span class="methodLine"><i>0057</i>             throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");            
+</span><span class="methodLine"><i>0058</i>         }                                                                                          
+</span><span class="outsideLine"><i>0059</i>                                                                                                    
+</span><span class="methodLine"><i>0060</i>         LineaCarrito linea = productos.get(producto.getNombre());                                  
+</span><span class="methodLine"><i>0061</i>         if (linea <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 613</span>==</span> null) {                                                                       
+</span><span class="methodLine"><i>0062</i>             productos.put(producto.getNombre(), new LineaCarrito(producto, cantidad));             
+</span><span class="methodLine"><i>0063</i>         } else {                                                                                   
+</span><span class="methodLine"><i>0064</i>             if (linea.producto.getPrecio().compareTo(producto.getPrecio()) <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: == 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 1136</span>!=</span> 0) {                 
+</span><span class="methodLine"><i>0065</i>                 throw new IllegalArgumentException(                                                
+</span><span class="methodLine"><i>0066</i>                         "Un producto con el mismo nombre debe mantener el mismo precio.");         
+</span><span class="methodLine"><i>0067</i>             }                                                                                      
+</span><span class="methodLine"><i>0068</i>             linea.cantidad = linea.cantidad <span class="ArithmeticOperatorReplacementBinary tooltip"><span class="tooltiptext">Mutated Text: - 
+Mutation Operator Type: ArithmeticOperatorReplacementBinary 
+Node ID: 1243</span>+</span> cantidad;                                            
+</span><span class="methodLine"><i>0069</i>         }                                                                                          
+</span><span class="methodLine"><i>0070</i>         recalcularValorTotal();                                                                    
+</span><span class="methodLine"><i>0071</i>     }                                                                                              
+</span><span class="outsideLine"><i>0072</i>                                                                                                    
+</span><span class="methodLine"><i>0073</i>     public void eliminarProducto(Producto producto) {                                              
+</span><span class="methodLine"><i>0074</i>         Objects.requireNonNull(producto, "El producto no puede ser null.");                        
+</span><span class="methodLine"><i>0075</i>         LineaCarrito eliminada = productos.remove(producto.getNombre());                           
+</span><span class="methodLine"><i>0076</i>         if (eliminada <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 623</span>==</span> null) {                                                                   
+</span><span class="methodLine"><i>0077</i>             throw new IllegalArgumentException("El producto no esta presente en el carrito.");     
+</span><span class="methodLine"><i>0078</i>         }                                                                                          
+</span><span class="methodLine"><i>0079</i>         recalcularValorTotal();                                                                    
+</span><span class="methodLine"><i>0080</i>     }                                                                                              
+</span><span class="outsideLine"><i>0081</i>                                                                                                    
+</span><span class="methodLine"><i>0082</i>     public int getCantidad(Producto producto) {                                                    
+</span><span class="methodLine"><i>0083</i>         Objects.requireNonNull(producto, "El producto no puede ser null.");                        
+</span><span class="methodLine"><i>0084</i>         LineaCarrito linea = productos.get(producto.getNombre());                                  
+</span><span class="methodLine"><i>0085</i>         return linea <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 631</span>==</span> null ? 0 : linea.cantidad;                                                 
+</span><span class="methodLine"><i>0086</i>     }                                                                                              
+</span><span class="outsideLine"><i>0087</i>                                                                                                    
+</span><span class="methodLine"><i>0088</i>     public int getCantidad(String nombreProducto) {                                                
+</span><span class="methodLine"><i>0089</i>         if (nombreProducto <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 773</span>==</span> null <span class="ConditionalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: && 
+Mutation Operator Type: ConditionalOperatorReplacement 
+Node ID: 638</span>||</span> nombreProducto.isBlank()) {                                  
+</span><span class="methodLine"><i>0090</i>             throw new IllegalArgumentException("El nombre del producto no puede estar vacio.");    
+</span><span class="methodLine"><i>0091</i>         }                                                                                          
+</span><span class="methodLine"><i>0092</i>         LineaCarrito linea = productos.get(nombreProducto);                                        
+</span><span class="methodLine"><i>0093</i>         return linea <span class="RelationalOperatorReplacement tooltip"><span class="tooltiptext">Mutated Text: != 
+Mutation Operator Type: RelationalOperatorReplacement 
+Node ID: 643</span>==</span> null ? 0 : linea.cantidad;                                                 
+</span><span class="methodLine"><i>0094</i>     }                                                                                              
+</span><span class="outsideLine"><i>0095</i>                                                                                                    
+</span><span class="methodLine"><i>0096</i>     public boolean contieneProducto(Producto producto) {                                           
+</span><span class="methodLine"><i>0097</i>         Objects.requireNonNull(producto, "El producto no puede ser null.");                        
+</span><span class="methodLine"><i>0098</i>         return productos.containsKey(producto.getNombre());                                        
+</span><span class="methodLine"><i>0099</i>     }                                                                                              
+</span><span class="outsideLine"><i>0100</i>                                                                                                    
+</span><span class="methodLine"><i>0101</i>     public BigDecimal getValorTotal() {                                                            
+</span><span class="methodLine"><i>0102</i>         return valorTotal;                                                                         
+</span><span class="methodLine"><i>0103</i>     }                                                                                              
+</span><span class="outsideLine"><i>0104</i>                                                                                                    
+</span><span class="methodLine"><i>0105</i>     public int getNumeroProductosDistintos() {                                                     
+</span><span class="methodLine"><i>0106</i>         return productos.size();                                                                   
+</span><span class="methodLine"><i>0107</i>     }                                                                                              
+</span><span class="outsideLine"><i>0108</i>                                                                                                    
+</span><span class="methodLine"><i>0109</i>     public Map<String, Integer> getProductos() {                                                   
+</span><span class="methodLine"><i>0110</i>         Map<String, Integer> resultado = new LinkedHashMap<>();                                    
+</span><span class="methodLine"><i>0111</i>         for (Map.Entry<String, LineaCarrito> entrada : productos.entrySet()) {                     
+</span><span class="methodLine"><i>0112</i>             resultado.put(entrada.getKey(), entrada.getValue().cantidad);                          
+</span><span class="methodLine"><i>0113</i>         }                                                                                          
+</span><span class="methodLine"><i>0114</i>         return Collections.unmodifiableMap(resultado);                                             
+</span><span class="methodLine"><i>0115</i>     }                                                                                              
+</span><span class="outsideLine"><i>0116</i>                                                                                                    
+</span><span class="methodLine"><i>0117</i>     public void vaciar() {                                                                         
+</span><span class="methodLine"><i>0118</i>         productos.clear();                                                                         
+</span><span class="methodLine"><i>0119</i>         valorTotal = BigDecimal.ZERO;                                                              
+</span><span class="methodLine"><i>0120</i>     }                                                                                              
+</span><span class="outsideLine"><i>0121</i>                                                                                                    
+</span><span class="methodLine"><i>0122</i>     private void recalcularValorTotal() {                                                          
+</span><span class="methodLine"><i>0123</i>         BigDecimal total = BigDecimal.ZERO;                                                        
+</span><span class="methodLine"><i>0124</i>         for (LineaCarrito linea : productos.values()) {                                            
+</span><span class="methodLine"><i>0125</i>             total = total.add(linea.producto.getPrecio()                                           
+</span><span class="methodLine"><i>0126</i>                     .multiply(BigDecimal.valueOf(linea.cantidad)));                                
+</span><span class="methodLine"><i>0127</i>         }                                                                                          
+</span><span class="methodLine"><i>0128</i>         valorTotal = total;                                                                        
+</span><span class="methodLine"><i>0129</i>     }                                                                                              
+</span><span class="outsideLine"><i>0130</i> }                                                                                                  
+</span><span class="outsideLine"><i>0131</i>                                                                                                    </pre></div><footer><p style="font-size: small">Report generated by LittleDarwin 0.11.0 </p></footer></body></html>

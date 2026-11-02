@@ -1,0 +1,4 @@
+M001       68         + -> -               KILLED         
+M002       21         <= -> <              SURVIVED       
+M003       56         <= -> <              KILLED         
+Mutation score: 66.67%

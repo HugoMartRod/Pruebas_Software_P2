@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="carrito-major" default="help" basedir="../..">
+
+    <!--
+      This build must be executed with Major's Ant wrapper:
+
+        $MAJOR_HOME/bin/ant -f resources/major/build-major.xml ...
+
+      Major 3.x integrates its mutation analyzer with Ant's JUnit task.
+    -->
+
+    <property name="src.dir" location="src"/>
+    <property name="test.major.dir" location="test-major"/>
+    <property name="major.work.dir" location="target/major"/>
+    <property name="classes.dir" location="${major.work.dir}/classes"/>
+    <property name="test.classes.dir" location="${major.work.dir}/test-classes"/>
+    <property name="results.dir" location="${major.work.dir}/results"/>
+    <property name="exported.mutants.dir" location="${major.work.dir}/exported-mutants"/>
+
+    <property name="mml.bin" location="resources/major/carrito.mml.bin"/>
+    <property name="mutants.log" location="${results.dir}/mutants.log"/>
+    <property name="mutants.context" location="${results.dir}/mutants.context"/>
+
+    <!-- Properties major.jar, junit.jar and hamcrest.jar are passed by run-major.sh. -->
+
+    <path id="major.compile.classpath">
+        <pathelement location="${major.jar}"/>
+    </path>
+
+    <path id="test.classpath">
+        <pathelement location="${classes.dir}"/>
+        <pathelement location="${test.classes.dir}"/>
+        <pathelement location="${junit.jar}"/>
+        <pathelement location="${hamcrest.jar}"/>
+    </path>
+
+    <target name="help">
+        <echo>Targets:</echo>
+        <echo>  clean             - remove target/major</echo>
+        <echo>  compile.mutants   - compile production sources with Major</echo>
+        <echo>  compile.tests     - compile the JUnit 4 compatibility tests</echo>
+        <echo>  test.smoke        - run only the non-assessed smoke tests</echo>
+        <echo>  test.baseline     - run the final Major JUnit 4 test suite</echo>
+        <echo>  mutation.test     - execute Major mutation analysis</echo>
+    </target>
+
+    <target name="clean">
+        <delete dir="${major.work.dir}"/>
+    </target>
+
+    <target name="check.properties">
+        <fail unless="major.jar" message="Property -Dmajor.jar must point to Major's major.jar."/>
+        <fail unless="junit.jar" message="Property -Djunit.jar must point to a JUnit 4 jar."/>
+        <fail unless="hamcrest.jar" message="Property -Dhamcrest.jar must point to a Hamcrest jar."/>
+        <available file="${mml.bin}" property="mml.bin.exists"/>
+        <fail unless="mml.bin.exists" message="Compiled MML file not found: ${mml.bin}. Run mmlc first."/>
+    </target>
+
+    <target name="init" depends="check.properties">
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${test.classes.dir}"/>
+        <mkdir dir="${results.dir}"/>
+        <mkdir dir="${exported.mutants.dir}"/>
+    </target>
+
+    <target name="compile.mutants" depends="init">
+        <echo>Compiling production code with Major and generating embedded mutants...</echo>
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               source="11"
+               target="11"
+               debug="true"
+               includeantruntime="false">
+            <classpath refid="major.compile.classpath"/>
+            <compilerarg value="-Xplugin:MajorPlugin mml:${mml.bin} mutants.log:${mutants.log} export.mutants mutants.directory:${exported.mutants.dir} export.context context.file:${mutants.context} strict.checks"/>
+        </javac>
+    </target>
+
+    <target name="compile.tests" depends="compile.mutants">
+        <echo>Compiling JUnit 4 compatibility tests...</echo>
+        <javac srcdir="${test.major.dir}"
+               destdir="${test.classes.dir}"
+               source="11"
+               target="11"
+               debug="true"
+               includeantruntime="false">
+            <classpath refid="test.classpath"/>
+        </javac>
+    </target>
+
+    <target name="test.smoke" depends="compile.tests">
+        <echo>Running Major/JUnit 4 infrastructure smoke tests...</echo>
+        <junit printsummary="true"
+               showoutput="true"
+               haltonfailure="true"
+               fork="false">
+            <classpath refid="test.classpath"/>
+            <test name="carrito.CarritoCompraMajorSmokeCheck"/>
+        </junit>
+    </target>
+
+    <target name="test.baseline" depends="compile.tests">
+        <echo>Running the JUnit 4 compatibility suite on the original SUT...</echo>
+        <junit printsummary="true"
+               showoutput="true"
+               haltonfailure="true"
+               fork="false">
+            <classpath refid="test.classpath"/>
+            <batchtest fork="false">
+                <fileset dir="${test.major.dir}">
+                    <include name="**/*MajorTest.java"/>
+                </fileset>
+            </batchtest>
+        </junit>
+    </target>
+
+    <target name="mutation.test" depends="compile.tests">
+        <echo>Running Major mutation analysis...</echo>
+        <junit printsummary="false"
+               showoutput="false"
+               haltonfailure="true"
+               fork="false"
+               mutationAnalysis="true"
+               analysisType="preproc_mutation"
+               mutantsLogFile="${mutants.log}"
+               testOrder="sort_classes"
+               timeoutFactor="8"
+               timeoutOffset="1000"
+               excludeFailingTests="false"
+               summaryFile="${results.dir}/summary.csv"
+               executionDetailsFile="${results.dir}/execution-details.csv"
+               mutantDetailsFile="${results.dir}/mutant-details.csv"
+               covMapFile="${results.dir}/covMap.csv"
+               testMapFile="${results.dir}/testMap.csv"
+               exportKillMap="false">
+            <classpath refid="test.classpath"/>
+            <batchtest fork="false">
+                <fileset dir="${test.major.dir}">
+                    <include name="**/*MajorTest.java"/>
+                </fileset>
+            </batchtest>
+        </junit>
+    </target>
+
+</project>

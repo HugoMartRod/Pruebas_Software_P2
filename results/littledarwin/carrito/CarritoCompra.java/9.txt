@@ -1,0 +1,187 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24333 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< es.uam.eps.pruebas:carrito >---------------------
+[INFO] Building Pruebas de Software - Practica 2 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ carrito ---
+[INFO] Deleting /home/hugo/Informatica/Pruebas_Software/Practica2/carrito/target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ carrito ---
+[INFO] Copying 8 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ carrito ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ carrito ---
+[INFO] skip non existing resourceDirectory /home/hugo/Informatica/Pruebas_Software/Practica2/carrito/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ carrito ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ carrito ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running carrito.CarritoCompraCombinatorialTest
+[ERROR] Tests run: 19, Failures: 19, Errors: 0, Skipped: 0, Time elapsed: 0.472 s <<< FAILURE! -- in carrito.CarritoCompraCombinatorialTest
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[1] -- Time elapsed: 0.094 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[2] -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[3] -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[4] -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[5] -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[6] -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[7] -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[8] -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[9] -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[10] -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[11] -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[12] -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[13] -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[14] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[15] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[16] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[17] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[18] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[ERROR] carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CasoAbstracto)[19] -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at carrito.CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio(CarritoCompraCombinatorialTest.java:48)
+
+[INFO] Running carrito.CarritoCompraManualTest
+[ERROR] Tests run: 4, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.046 s <<< FAILURE! -- in carrito.CarritoCompraManualTest
+[ERROR] carrito.CarritoCompraManualTest.adicionDeProductos -- Time elapsed: 0.007 s <<< ERROR!
+java.lang.NullPointerException: Cannot read field "producto" because "linea" is null
+	at carrito.CarritoCompra.anadirProducto(CarritoCompra.java:73)
+	at carrito.CarritoCompraManualTest.adicionDeProductos(CarritoCompraManualTest.java:32)
+
+[ERROR] carrito.CarritoCompraManualTest.eliminacion -- Time elapsed: 0.005 s <<< ERROR!
+java.lang.NullPointerException: Cannot read field "producto" because "linea" is null
+	at carrito.CarritoCompra.anadirProducto(CarritoCompra.java:73)
+	at carrito.CarritoCompraManualTest.eliminacion(CarritoCompraManualTest.java:50)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 2)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(manzana, 1)) ==> expected: <true> but was: <false>
+[ERROR]   CarritoCompraCombinatorialTest.ejecutarCasoCombinatorio:48 Discrepancia de comportamiento de error en la operación 1 (ANADIR(naranja, 5)) ==> expected: <true> but was: <false>
+[ERROR] Errors: 
+[ERROR]   CarritoCompraManualTest.adicionDeProductos:32 » NullPointer Cannot read field "producto" because "linea" is null
+[ERROR]   CarritoCompraManualTest.eliminacion:50 » NullPointer Cannot read field "producto" because "linea" is null
+[INFO] 
+[ERROR] Tests run: 23, Failures: 19, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.363 s
+[INFO] Finished at: 2026-11-02T16:33:52+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project carrito: There are test failures.
+[ERROR] 
+[ERROR] See /home/hugo/Informatica/Pruebas_Software/Practica2/carrito/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

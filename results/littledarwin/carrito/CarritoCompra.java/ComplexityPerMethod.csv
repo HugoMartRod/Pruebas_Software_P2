@@ -1,0 +1,15 @@
+CarritoCompra.anadirProducto( Producto producto , int cantidad );4;4;17
+CarritoCompra.contieneProducto( Producto producto );0;1;4
+CarritoCompra.eliminarProducto( Producto producto );1;2;8
+CarritoCompra.getCantidad( Producto producto );1;2;5
+CarritoCompra.getCantidad( String nombreProducto );3;4;7
+CarritoCompra.getNumeroProductosDistintos( );0;1;3
+CarritoCompra.getProductos( );0;2;7
+CarritoCompra.getValorTotal( );0;1;3
+CarritoCompra.recalcularValorTotal( );0;2;8
+CarritoCompra.vaciar( );0;1;4
+LineaCarrito.LineaCarrito( Producto producto , int cantidad );0;1;4
+Producto.Producto( String nombre , BigDecimal precio );3;4;11
+Producto.Producto( String nombre , double precio );0;1;3
+Producto.getNombre( );0;1;3
+Producto.getPrecio( );0;1;3

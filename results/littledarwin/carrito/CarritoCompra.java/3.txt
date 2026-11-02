@@ -1,0 +1,48 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24333 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------------< es.uam.eps.pruebas:carrito >---------------------
+[INFO] Building Pruebas de Software - Practica 2 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ carrito ---
+[INFO] Deleting /home/hugo/Informatica/Pruebas_Software/Practica2/carrito/target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ carrito ---
+[INFO] Copying 8 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ carrito ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ carrito ---
+[INFO] skip non existing resourceDirectory /home/hugo/Informatica/Pruebas_Software/Practica2/carrito/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ carrito ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ carrito ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running carrito.CarritoCompraCombinatorialTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.395 s -- in carrito.CarritoCompraCombinatorialTest
+[INFO] Running carrito.CarritoCompraManualTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in carrito.CarritoCompraManualTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.226 s
+[INFO] Finished at: 2026-11-02T16:32:43+01:00
+[INFO] ------------------------------------------------------------------------
+

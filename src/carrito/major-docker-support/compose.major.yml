@@ -1,0 +1,9 @@
+services:
+  major:
+    build:
+      context: ./major-docker
+      dockerfile: Dockerfile
+    image: carrito-major:3.0.1-jdk11
+    working_dir: /workspace
+    volumes:
+      - ../:/workspace

@@ -1,0 +1,63 @@
+1:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):17:440:nombre == null |==> false
+2:COR:||(boolean,boolean):!=(boolean,boolean):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):17:433:nombre == null || nombre.isBlank() |==> nombre == null != nombre.isBlank()
+3:COR:||(boolean,boolean):LHS(boolean,boolean):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):17:433:nombre == null || nombre.isBlank() |==> nombre == null
+4:COR:||(boolean,boolean):RHS(boolean,boolean):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):17:451:nombre == null || nombre.isBlank() |==> nombre.isBlank()
+5:COR:||(boolean,boolean):TRUE(boolean,boolean):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):17:448:nombre == null || nombre.isBlank() |==> true
+6:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):18:522:"El nombre del producto no puede estar vacio." |==> ""
+7:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):20:628:"El precio no puede ser null." |==> ""
+8:STD:<CALL>:<NO-OP>:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):20:597:Objects.requireNonNull(precio, "El precio no puede ser null."); |==> <NO-OP>
+9:LVR:0:POS:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):21:714:0 |==> 1
+10:LVR:0:NEG:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):21:714:0 |==> -1
+11:ROR:<=(int,int):<(int,int):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):21:677:precio.compareTo(BigDecimal.ZERO) <= 0 |==> precio.compareTo(BigDecimal.ZERO) < 0
+12:ROR:<=(int,int):==(int,int):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):21:677:precio.compareTo(BigDecimal.ZERO) <= 0 |==> precio.compareTo(BigDecimal.ZERO) == 0
+13:ROR:<=(int,int):TRUE(int,int):carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):21:711:precio.compareTo(BigDecimal.ZERO) <= 0 |==> true
+14:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra$Producto@<init>(java.lang.String,java.math.BigDecimal):22:770:"El precio debe ser mayor que cero." |==> ""
+15:STD:<ASSIGN>:<NO-OP>:carrito.CarritoCompra$LineaCarrito@<init>(carrito.CarritoCompra.Producto,int):47:1413:this.cantidad = cantidad; |==> <NO-OP>
+16:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):55:1696:"El producto no puede ser null." |==> ""
+17:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):55:1663:Objects.requireNonNull(producto, "El producto no puede ser null."); |==> <NO-OP>
+18:LVR:0:POS:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):56:1755:0 |==> 1
+19:LVR:0:NEG:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):56:1755:0 |==> -1
+20:ROR:<=(int,int):<(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):56:1743:cantidad <= 0 |==> cantidad < 0
+21:ROR:<=(int,int):==(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):56:1743:cantidad <= 0 |==> cantidad == 0
+22:ROR:<=(int,int):TRUE(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):56:1752:cantidad <= 0 |==> true
+23:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):57:1807:"La cantidad debe ser mayor que cero." |==> ""
+24:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):61:1943:linea == null |==> false
+25:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):62:1966:productos.put(producto.getNombre(), new LineaCarrito(producto, cantidad)); |==> <NO-OP>
+26:LVR:0:POS:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):64:2136:0 |==> 1
+27:LVR:0:NEG:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):64:2136:0 |==> -1
+28:ROR:!=(int,int):<(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):64:2074:linea.producto.getPrecio().compareTo(producto.getPrecio()) != 0 |==> linea.producto.getPrecio().compareTo(producto.getPrecio()) < 0
+29:ROR:!=(int,int):>(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):64:2074:linea.producto.getPrecio().compareTo(producto.getPrecio()) != 0 |==> linea.producto.getPrecio().compareTo(producto.getPrecio()) > 0
+30:ROR:!=(int,int):TRUE(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):64:2133:linea.producto.getPrecio().compareTo(producto.getPrecio()) != 0 |==> true
+31:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):66:2217:"Un producto con el mismo nombre debe mantener el mismo precio." |==> ""
+32:AOR:+(int,int):%(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):68:2327:linea.cantidad + cantidad |==> linea.cantidad % cantidad
+33:AOR:+(int,int):*(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):68:2327:linea.cantidad + cantidad |==> linea.cantidad * cantidad
+34:AOR:+(int,int):-(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):68:2327:linea.cantidad + cantidad |==> linea.cantidad - cantidad
+35:AOR:+(int,int):/(int,int):carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):68:2327:linea.cantidad + cantidad |==> linea.cantidad / cantidad
+36:STD:<ASSIGN>:<NO-OP>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):68:2310:linea.cantidad = linea.cantidad + cantidad; |==> <NO-OP>
+37:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@anadirProducto(carrito.CarritoCompra.Producto,int):70:2372:recalcularValorTotal(); |==> <NO-OP>
+38:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@eliminarProducto(carrito.CarritoCompra.Producto):74:2498:"El producto no puede ser null." |==> ""
+39:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@eliminarProducto(carrito.CarritoCompra.Producto):74:2465:Objects.requireNonNull(producto, "El producto no puede ser null."); |==> <NO-OP>
+40:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra@eliminarProducto(carrito.CarritoCompra.Producto):76:2628:eliminada == null |==> false
+41:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@eliminarProducto(carrito.CarritoCompra.Producto):77:2686:"El producto no esta presente en el carrito." |==> ""
+42:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@eliminarProducto(carrito.CarritoCompra.Producto):79:2752:recalcularValorTotal(); |==> <NO-OP>
+43:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@getCantidad(carrito.CarritoCompra.Producto):83:2872:"El producto no puede ser null." |==> ""
+44:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@getCantidad(carrito.CarritoCompra.Producto):83:2839:Objects.requireNonNull(producto, "El producto no puede ser null."); |==> <NO-OP>
+45:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra@getCantidad(carrito.CarritoCompra.Producto):85:2994:linea == null |==> false
+46:LVR:0:POS:carrito.CarritoCompra@getCantidad(carrito.CarritoCompra.Producto):85:3004:0 |==> 1
+47:LVR:0:NEG:carrito.CarritoCompra@getCantidad(carrito.CarritoCompra.Producto):85:3004:0 |==> -1
+48:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra@getCantidad(java.lang.String):89:3110:nombreProducto == null |==> false
+49:COR:||(boolean,boolean):!=(boolean,boolean):carrito.CarritoCompra@getCantidad(java.lang.String):89:3095:nombreProducto == null || nombreProducto.isBlank() |==> nombreProducto == null != nombreProducto.isBlank()
+50:COR:||(boolean,boolean):LHS(boolean,boolean):carrito.CarritoCompra@getCantidad(java.lang.String):89:3095:nombreProducto == null || nombreProducto.isBlank() |==> nombreProducto == null
+51:COR:||(boolean,boolean):RHS(boolean,boolean):carrito.CarritoCompra@getCantidad(java.lang.String):89:3121:nombreProducto == null || nombreProducto.isBlank() |==> nombreProducto.isBlank()
+52:COR:||(boolean,boolean):TRUE(boolean,boolean):carrito.CarritoCompra@getCantidad(java.lang.String):89:3118:nombreProducto == null || nombreProducto.isBlank() |==> true
+53:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@getCantidad(java.lang.String):90:3196:"El nombre del producto no puede estar vacio." |==> ""
+54:ROR:==(java.lang.Object,java.lang.Object):FALSE(java.lang.Object,java.lang.Object):carrito.CarritoCompra@getCantidad(java.lang.String):93:3336:linea == null |==> false
+55:LVR:0:POS:carrito.CarritoCompra@getCantidad(java.lang.String):93:3346:0 |==> 1
+56:LVR:0:NEG:carrito.CarritoCompra@getCantidad(java.lang.String):93:3346:0 |==> -1
+57:LVR:<CLASS>:<EMPTY>:carrito.CarritoCompra@contieneProducto(carrito.CarritoCompra.Producto):97:3471:"El producto no puede ser null." |==> ""
+58:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@contieneProducto(carrito.CarritoCompra.Producto):97:3438:Objects.requireNonNull(producto, "El producto no puede ser null."); |==> <NO-OP>
+59:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@getProductos():112:3938:resultado.put(entrada.getKey(), entrada.getValue().cantidad); |==> <NO-OP>
+60:STD:<CALL>:<NO-OP>:carrito.CarritoCompra@vaciar():118:4107:productos.clear(); |==> <NO-OP>
+61:STD:<ASSIGN>:<NO-OP>:carrito.CarritoCompra@vaciar():119:4134:valorTotal = BigDecimal.ZERO; |==> <NO-OP>
+62:STD:<ASSIGN>:<NO-OP>:carrito.CarritoCompra@recalcularValorTotal():125:4325:total = total.add(linea.producto.getPrecio().multiply(BigDecimal.valueOf(linea.cantidad))); |==> <NO-OP>
+63:STD:<ASSIGN>:<NO-OP>:carrito.CarritoCompra@recalcularValorTotal():128:4456:valorTotal = total; |==> <NO-OP>

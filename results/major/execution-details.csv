@@ -1,0 +1,4 @@
+CurrentTotalRuntime,TestNo,TestRuntimeOriginal,KilledByTest,AnalyzedByTest,CoveredByTest,TotalKilled,TotalFailure,TotalException,TotalTimeout,LiveMutants,TotalAnalyzed
+365,1,7,7,27,49,7,1,6,0,42,27
+912,2,11,20,41,49,27,17,10,0,22,68
+1296,3,94,1,16,49,28,18,10,0,21,84

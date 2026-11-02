@@ -1,0 +1,4 @@
+# Solo para comprobar el lector/adaptador. No sustituye a los resultados de P1.
+OP1	PROD1	CANT1	OP2	PROD2	CANT2	OP3	PROD3	CANT3
+ANADIR	MANZANA	1	FIN	NA	NA	FIN	NA	NA
+ANADIR	NARANJA	2	ANADIR	CHOCOLATE	1	FIN	NA	NA

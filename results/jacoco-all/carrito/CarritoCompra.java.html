@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CarritoCompra.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pruebas de Software - Practica 2</a> &gt; <a href="index.source.html" class="el_package">carrito</a> &gt; <span class="el_source">CarritoCompra.java</span></div><h1>CarritoCompra.java</h1><pre class="source lang-java linenums">package carrito;
+
+import java.math.BigDecimal;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+
+/** Implementacion correcta de CarritoCompra. */
+<span class="fc" id="L10">public class CarritoCompra {</span>
+
+    public static final class Producto {
+        private final String nombre;
+        private final BigDecimal precio;
+
+<span class="fc" id="L16">        public Producto(String nombre, BigDecimal precio) {</span>
+<span class="fc bfc" id="L17" title="All 4 branches covered.">            if (nombre == null || nombre.isBlank()) {</span>
+<span class="fc" id="L18">                throw new IllegalArgumentException(&quot;El nombre del producto no puede estar vacio.&quot;);</span>
+            }
+<span class="fc" id="L20">            Objects.requireNonNull(precio, &quot;El precio no puede ser null.&quot;);</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">            if (precio.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L22">                throw new IllegalArgumentException(&quot;El precio debe ser mayor que cero.&quot;);</span>
+            }
+<span class="fc" id="L24">            this.nombre = nombre;</span>
+<span class="fc" id="L25">            this.precio = precio;</span>
+<span class="fc" id="L26">        }</span>
+
+        public Producto(String nombre, double precio) {
+<span class="nc" id="L29">            this(nombre, BigDecimal.valueOf(precio));</span>
+<span class="nc" id="L30">        }</span>
+
+        public String getNombre() {
+<span class="fc" id="L33">            return nombre;</span>
+        }
+
+        public BigDecimal getPrecio() {
+<span class="fc" id="L37">            return precio;</span>
+        }
+    }
+
+    private static final class LineaCarrito {
+        private final Producto producto;
+        private int cantidad;
+
+<span class="fc" id="L45">        private LineaCarrito(Producto producto, int cantidad) {</span>
+<span class="fc" id="L46">            this.producto = producto;</span>
+<span class="fc" id="L47">            this.cantidad = cantidad;</span>
+<span class="fc" id="L48">        }</span>
+    }
+
+<span class="fc" id="L51">    private final Map&lt;String, LineaCarrito&gt; productos = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L52">    private BigDecimal valorTotal = BigDecimal.ZERO;</span>
+
+    public void anadirProducto(Producto producto, int cantidad) {
+<span class="fc" id="L55">        Objects.requireNonNull(producto, &quot;El producto no puede ser null.&quot;);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (cantidad &lt;= 0) {</span>
+<span class="fc" id="L57">            throw new IllegalArgumentException(&quot;La cantidad debe ser mayor que cero.&quot;);</span>
+        }
+
+<span class="fc" id="L60">        LineaCarrito linea = productos.get(producto.getNombre());</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (linea == null) {</span>
+<span class="fc" id="L62">            productos.put(producto.getNombre(), new LineaCarrito(producto, cantidad));</span>
+        } else {
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">            if (linea.producto.getPrecio().compareTo(producto.getPrecio()) != 0) {</span>
+<span class="nc" id="L65">                throw new IllegalArgumentException(</span>
+                        &quot;Un producto con el mismo nombre debe mantener el mismo precio.&quot;);
+            }
+<span class="fc" id="L68">            linea.cantidad = linea.cantidad + cantidad;</span>
+        }
+<span class="fc" id="L70">        recalcularValorTotal();</span>
+<span class="fc" id="L71">    }</span>
+
+    public void eliminarProducto(Producto producto) {
+<span class="fc" id="L74">        Objects.requireNonNull(producto, &quot;El producto no puede ser null.&quot;);</span>
+<span class="fc" id="L75">        LineaCarrito eliminada = productos.remove(producto.getNombre());</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (eliminada == null) {</span>
+<span class="fc" id="L77">            throw new IllegalArgumentException(&quot;El producto no esta presente en el carrito.&quot;);</span>
+        }
+<span class="fc" id="L79">        recalcularValorTotal();</span>
+<span class="fc" id="L80">    }</span>
+
+    public int getCantidad(Producto producto) {
+<span class="fc" id="L83">        Objects.requireNonNull(producto, &quot;El producto no puede ser null.&quot;);</span>
+<span class="fc" id="L84">        LineaCarrito linea = productos.get(producto.getNombre());</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        return linea == null ? 0 : linea.cantidad;</span>
+    }
+
+    public int getCantidad(String nombreProducto) {
+<span class="fc bfc" id="L89" title="All 4 branches covered.">        if (nombreProducto == null || nombreProducto.isBlank()) {</span>
+<span class="fc" id="L90">            throw new IllegalArgumentException(&quot;El nombre del producto no puede estar vacio.&quot;);</span>
+        }
+<span class="fc" id="L92">        LineaCarrito linea = productos.get(nombreProducto);</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">        return linea == null ? 0 : linea.cantidad;</span>
+    }
+
+    public boolean contieneProducto(Producto producto) {
+<span class="fc" id="L97">        Objects.requireNonNull(producto, &quot;El producto no puede ser null.&quot;);</span>
+<span class="fc" id="L98">        return productos.containsKey(producto.getNombre());</span>
+    }
+
+    public BigDecimal getValorTotal() {
+<span class="fc" id="L102">        return valorTotal;</span>
+    }
+
+    public int getNumeroProductosDistintos() {
+<span class="fc" id="L106">        return productos.size();</span>
+    }
+
+    public Map&lt;String, Integer&gt; getProductos() {
+<span class="fc" id="L110">        Map&lt;String, Integer&gt; resultado = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (Map.Entry&lt;String, LineaCarrito&gt; entrada : productos.entrySet()) {</span>
+<span class="fc" id="L112">            resultado.put(entrada.getKey(), entrada.getValue().cantidad);</span>
+<span class="fc" id="L113">        }</span>
+<span class="fc" id="L114">        return Collections.unmodifiableMap(resultado);</span>
+    }
+
+    public void vaciar() {
+<span class="fc" id="L118">        productos.clear();</span>
+<span class="fc" id="L119">        valorTotal = BigDecimal.ZERO;</span>
+<span class="fc" id="L120">    }</span>
+
+    private void recalcularValorTotal() {
+<span class="fc" id="L123">        BigDecimal total = BigDecimal.ZERO;</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        for (LineaCarrito linea : productos.values()) {</span>
+<span class="fc" id="L125">            total = total.add(linea.producto.getPrecio()</span>
+<span class="fc" id="L126">                    .multiply(BigDecimal.valueOf(linea.cantidad)));</span>
+<span class="fc" id="L127">        }</span>
+<span class="fc" id="L128">        valorTotal = total;</span>
+<span class="fc" id="L129">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

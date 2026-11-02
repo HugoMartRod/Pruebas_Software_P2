@@ -1,0 +1,1 @@
+carrito/CarritoCompra.java: survived (4/12) -> ['2.java', '3.java', '4.java', '5.java'] - killed (8/12) -> ['1.java', '6.java', '7.java', '8.java', '9.java', '10.java', '11.java', '12.java']
