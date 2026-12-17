@@ -1,4 +1,9 @@
-# Práctica 2: Pruebas unitarias, cobertura y mutación con Java
+# Pruebas de Software, Práctica 2
+
+> Práctica de la asignatura **Pruebas de Software** (UAM, curso 2026-27). Es un trabajo académico sobre un caso de estudio (un carrito de la compra en Java), no un proyecto de producción.
+
+**Qué se trabaja:** pruebas unitarias con JUnit, pruebas combinatorias, cobertura con JaCoCo y pruebas de mutación con PITest, MiniMutJava, LittleDarwin y Major.
+
 
 Requisitos: Java 21, Maven, Python 3 (LittleDarwin), Docker (Major), Eclipse con Wodel-Test (Apartado 7.4).
 Todos los comandos se ejecutan desde `src/carrito/`.
